@@ -5,7 +5,7 @@ import {DownloadSvg} from '../../assets/svg';
 import {ButtonLauncher, LoaderContainer} from '../../components';
 import {usePermisionFile} from '../../hooks/usePermisionFile';
 import {useSpaceDownload} from '../../hooks/useSpaceDownload';
-import {styles} from './styles/LoaderStyle';
+import {styles} from '../../styles/LoaderStyle';
 
 type InitiationScreenType = NativeStackScreenProps<any>;
 
