@@ -1,37 +1,35 @@
-import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import React from 'react';
-import { Text, View } from 'react-native';
-import { DownloadSvg } from '../../assets/svg/index';
-import { ButtonLauncher, LoaderContainer } from '../../components';
-import { usePermisionFile } from '../../hooks/usePermisionFile';
-import { useSpaceDownlload } from '../../hooks/useSpaceDownload';
-import { styles } from '../../styles/LoaderStyle';
+import {NativeStackScreenProps} from '@react-navigation/native-stack';
+import {Text, View} from 'react-native';
+import {DownloadSvg} from '../../assets/svg';
+import {ButtonLauncher, LoaderContainer} from '../../components';
+import {usePermissionFile} from '../../hooks/usePermissionFile';
+import {useSpaceDownload} from '../../hooks/useSpaceDownload';
+import {styles} from './styles/LoaderStyle';
 
 type InitiationScreenType = NativeStackScreenProps<any>;
 
 export const DownloadStartScreen = React.memo(
-  ({ navigation }: InitiationScreenType) => {
-    const { fetchPermision } = usePermisionFile();
-    const { fetchSpace } = useSpaceDownlload();
+  ({navigation}: InitiationScreenType) => {
+    const {fetchPermission} = usePermissionFile();
+    const {fetchSpace} = useSpaceDownload();
 
     const onPressDownload = () => {
-      if (!fetchPermision()) {
+      if (!fetchPermission()) {
         return;
       }
-
       if (!fetchSpace()) {
         return;
       }
-
       return navigation.replace('DownloadScreen');
     };
 
     return (
       <LoaderContainer>
-        <Text style={styles.titleSub}>Привет 👋</Text>
+        <Text style={styles.titleSub}>¡Hola! 👋</Text>
         <Text style={styles.subtitle}>
-          Рады видеть тебя на{'\n'}
-          нашем проекте!
+          Nos alegra verte en {'\n'}
+          nuestro proyecto!
         </Text>
         <View style={styles.buttons}>
           <ButtonLauncher
@@ -39,7 +37,7 @@ export const DownloadStartScreen = React.memo(
             background={'#5476db'}
             IconLeft={DownloadSvg}
             onPress={onPressDownload}>
-            Скачать игру
+            Descargar juego
           </ButtonLauncher>
         </View>
       </LoaderContainer>
