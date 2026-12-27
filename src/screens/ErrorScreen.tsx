@@ -5,7 +5,7 @@ import { ButtonLauncher, LoaderContainer } from '../components';
 import { useAppDispatch } from '../hooks/useAppDispatch';
 import { styles } from '../styles/LoaderStyle';
 import { fetchInitialApp } from '../thunks/appThunks';
-import { setInitial } from './../actions/appActions';
+import { setInitial } from '../actions/appActions';
 
 type InitiationScreenType = NativeStackScreenProps<any>;
 
@@ -22,19 +22,18 @@ export const ErrorScreen = React.memo(
     return (
       <LoaderContainer>
         <Text style={styles.title}>
-          Не удаётся подключиться{'\n'}
-          <Text>к ресурсам лаунчера</Text>
+          No se puede conectar{'\n'}
+          a los recursos del launcher
         </Text>
         <Text style={styles.alert}>
-          Проверьте интернет соединение на устройстве, или попробуйте зайти
-          позже.
+          Revisá la conexión a internet de tu dispositivo o intentá de nuevo más tarde.
         </Text>
         <View style={styles.buttons}>
           <ButtonLauncher
             btnWidth={'100%'}
             background={'#5476db'}
             onPress={reloadHandler}>
-            Повторить попытку
+            Reintentar
           </ButtonLauncher>
         </View>
       </LoaderContainer>
