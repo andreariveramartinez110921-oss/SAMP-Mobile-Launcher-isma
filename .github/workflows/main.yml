@@ -17,7 +17,9 @@ jobs:
           node-version: '14'
       - name: Poner icono Newhorizon
         run: |
-          SRC="android/app/src/main/res/mipmap-xxxhdpi/IMG-20261227-WA0030.jpg"
+                    SRC=$(find android -name 'IMG-*.jpg' | head -1)
+          echo "Icono encontrado: $SRC"
+          ls android/app/src/main/res/mipmap-xxxhdpi
           for p in "mdpi 48" "hdpi 72" "xhdpi 96" "xxhdpi 144" "xxxhdpi 192"; do
             set -- $p
             convert "$SRC" -resize ${2}x${2} "android/app/src/main/res/mipmap-$1/ic_launcher.png"
