@@ -1,9 +1,9 @@
-import React from 'react';
 import {NativeStackScreenProps} from '@react-navigation/native-stack';
+import React from 'react';
 import {Text, View} from 'react-native';
 import {DownloadSvg} from '../../assets/svg';
 import {ButtonLauncher, LoaderContainer} from '../../components';
-import {usePermissionFile} from '../../hooks/usePermissionFile';
+import {usePermisionFile} from '../../hooks/usePermisionFile';
 import {useSpaceDownload} from '../../hooks/useSpaceDownload';
 import {styles} from './styles/LoaderStyle';
 
@@ -11,11 +11,11 @@ type InitiationScreenType = NativeStackScreenProps<any>;
 
 export const DownloadStartScreen = React.memo(
   ({navigation}: InitiationScreenType) => {
-    const {fetchPermission} = usePermissionFile();
+    const {fetchPermision} = usePermisionFile();
     const {fetchSpace} = useSpaceDownload();
 
     const onPressDownload = () => {
-      if (!fetchPermission()) {
+      if (!fetchPermision()) {
         return;
       }
       if (!fetchSpace()) {
@@ -35,7 +35,7 @@ export const DownloadStartScreen = React.memo(
           <ButtonLauncher
             btnWidth={'100%'}
             background={'#5476db'}
-            IconLeft={DownloadSvg}
+            IconLeft={<DownloadSvg />}
             onPress={onPressDownload}>
             Descargar juego
           </ButtonLauncher>
