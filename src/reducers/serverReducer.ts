@@ -20,13 +20,22 @@ export const serverReducer = (
 ): ServerStateType => {
   switch (action.type) {
     case 'SET_DISTRIBUTION': {
-      const serverLists = action.payload.servers.map(el => ({
-        ...el,
-        online: 0,
-        slot: 1000,
-        status: false,
-        loading: true,
-      }));
+  const serverLists = [{
+    id: 1,
+    show: true,
+    version: '0.3.7',
+    icon: '',
+    events: [],
+    slot: 1000,
+    bonus: false,
+    name: 'Newhorizon',
+    description: 'Servidor de practicas',
+    address: 'Pr.sampdroid.app:7777',
+    sampVersion: '0.3.7',
+    online: 0,
+    status: false,
+    loading: true,
+  }];
       return {
         ...state,
         servers: [...serverLists],
