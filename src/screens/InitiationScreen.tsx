@@ -11,90 +11,69 @@ import {styles} from '../styles/LoaderStyle';
 import {selectInitial} from '../selectors/appSelectors';
 import {fetchInitialApp} from '../thunks/appThunks';
 import {autoUpdateLauncher} from '../thunks/launcherTunks';
-import {
-  selectIsSuccessDownload,
-  selectRejectCount,
-} from '../selectors/loaderSelectors';
+import {selectIsSuccessDownload, selectRejectCount} from '../selectors/loaderSelectors';
 
 const width = Dimensions.get('window').width;
 const LETTERS = 'NEW HORIZON'.split('');
-
 type InitiationScreenType = NativeStackScreenProps<any>;
 
-export const InitiationScreen = React.memo(
-  ({navigation}: InitiationScreenType) => {
-    const dispatch = useAppDispatch();
+export const InitiationScreen = React.memo(({navigation}: InitiationScreenType) => {
+  const dispatch = useAppDispatch();
+  const isInitial = useAppSelector(selectInitial);
+  const isSuccessDownload = useAppSelector(selectIsSuccessDownload);
+  const rejectCount = useAppSelector(selectRejectCount);
+  const letterAnims = useRef(LETTERS.map(() => new Animated.Value(0))).current;
+  const logoAnim = useRef(new Animated.Value(0)).current;
+  const roleplayAnim = useRef(new Animated.Value(0)).current;
 
-    const isInitial = useAppSelector(selectInitial);
-    const isSuccessDownload = useAppSelector(selectIsSuccessDownload);
-    const rejectCount = useAppSelector(selectRejectCount);
+  useEffect(() => {
+    Animated.sequence([
+      Animated.timing(logoAnim, {toValue: 1, duration: 400, useNativeDriver: true}),
+      Animated.stagger(70, letterAnims.map(anim => Animated.timing(anim, {toValue: 1, duration: 250, useNativeDriver: true}))),
+      Animated.timing(roleplayAnim, {toValue: 1, duration: 350, useNativeDriver: true}),
+    ]).start();
+  }, []);
 
-    const letterAnims = useRef(
-      LETTERS.map(() => new Animated.Value(0)),
-    ).current;
-    const logoAnim = useRef(new Animated.Value(0)).current;
-    const roleplayAnim = useRef(new Animated.Value(0)).current;
+  useEffect(() => { dispatch(fetchInitialApp()); }, []);
 
-    useEffect(() => {
-      Animated.sequence([
-        Animated.timing(logoAnim, {
-          toValue: 1,
-          duration: 400,
-          useNativeDriver: true,
-        }),
-        Animated.stagger(
-          70,
-          letterAnims.map(anim =>
-            Animated.timing(anim, {
-              toValue: 1,
-              duration: 250,
-              useNativeDriver: true,
-            }),
-          ),
-        ),
-        Animated.timing(roleplayAnim, {
-          toValue: 1,
-          duration: 350,
-          useNativeDriver: true,
-        }),
-      ]).start();
-    }, []);
+  useEffect(() => {
+    if (isSuccessDownload === false && rejectCount) {
+      return navigation.replace('DownloadStartScreen');
+    }
+    if (rejectCount) {
+      return navigation.replace('UpdateStartScreen');
+    }
+  }, [isInitial, isSuccessDownload, rejectCount]);
 
-    useEffect(() => {
-      dispatch(fetchInitialApp());
-    }, []);
-
-    useEffect(() => {
-      if (isSuccessDownload === false && rejectCount) {
-        return navigation.replace('DownloadStartScreen');
+  useFocusEffect(
+    React.useCallback(() => {
+      if (isInitial) {
+        return navigation.replace('Main');
       }
-      if (rejectCount) {
-        return navigation.replace('UpdateStartScreen');
-      }
-    }, [isInitial, isSuccessDownload, rejectCount]);
+      return () => {};
+    }, [isInitial]),
+  );
 
-    useFocusEffect(
-      React.useCallback(() => {
-        if (isInitial) {
-          return navigation.replace('Main');
-        }
-        return () => {};
-      }, [isInitial]),
-    );
-
-    return (
-      <LoaderContainer>
-        <Animated.Text
-          style={{
-            position: 'absolute',
-            alignSelf: 'center',
-            fontSize: width * 1.1,
-            fontWeight: '900',
-            color: '#647fd3',
-            opacity: logoAnim.interpolate({
-              inputRange: [0, 1],
-              outputRange: [0, 0.18],
-            }),
-            transform: [
-              {
-                scale: logoAnim
+  return (
+    <LoaderContainer>
+      <Animated.Text style={{position: 'absolute', alignSelf: 'center', fontSize: width * 1.1, fontWeight: '900', color: '#647fd3', opacity: 0.18, transform: [{scale: logoAnim}]}}>H</Animated.Text>
+      <View style={{alignItems: 'center', justifyContent: 'center'}}>
+        <Animated.Text style={{fontSize: 64, fontWeight: 'bold', color: '#647fd3', opacity: logoAnim, transform: [{scale: logoAnim}]}}>NH</Animated.Text>
+        <View style={{flexDirection: 'row', marginTop: 10}}>
+          {LETTERS.map((letter, i) => (
+            <Animated.Text key={i} style={{fontSize: 32, fontWeight: 'bold', color: '#ffffff', letterSpacing: 2, opacity: letterAnims[i]}}>{letter}</Animated.Text>
+          ))}
+        </View>
+        <Animated.Text style={{fontSize: 16, color: '#647fd3', letterSpacing: 8, marginTop: 6, opacity: roleplayAnim}}>ROLEPLAY</Animated.Text>
+      </View>
+      <View style={styles.progress}>
+        <Text style={styles.starting}>CARGANDO LA APLICACIÓN...</Text>
+        <Text style={styles.progressPercent}>
+          {isInitial && (
+            <Progress.Bar style={{marginTop: 20}} animated={true} useNativeDriver={true} indeterminate={true} borderWidth={0} color={'#647fd3'} unfilledColor={'#2f3545'} borderRadius={20} height={10} width={width - verticalScale(40)} />
+          )}
+        </Text>
+      </View>
+    </LoaderContainer>
+  );
+});
