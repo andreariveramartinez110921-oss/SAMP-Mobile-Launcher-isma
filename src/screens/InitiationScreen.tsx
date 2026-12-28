@@ -14,7 +14,8 @@ import {
 } from '../selectors/loaderSelectors';
 import { styles } from '../styles/LoaderStyle';
 import { fetchInitialApp } from '../thunks/appThunks';
-import { autoUpdateLauncher } from '../thunks/launcherTunks';
+import { autoUpdateLauncher } from '../thunks/launcherThunks';
+
 const width = Dimensions.get('window').width;
 
 type InitiationScreenType = NativeStackScreenProps<any>;
@@ -32,16 +33,12 @@ export const InitiationScreen = React.memo(
 
     useEffect(() => {
       if (isInitial) {
-        if (rejectCount) {
-          if (isSuccessDownload === false && rejectCount) {
-            return navigation.replace('DownloadStartScreen');
-          }
-
-          if (rejectCount) {
-            return navigation.replace('UpdateStartScreen');
-          }
+        if (isSuccessDownload === false && rejectCount) {
+          return navigation.replace('DownloadStartScreen');
         }
-
+        if (rejectCount) {
+          return navigation.replace('UpdateStartScreen');
+        }
         dispatch(autoUpdateLauncher());
       }
     }, [isInitial, isSuccessDownload, rejectCount]);
@@ -51,7 +48,6 @@ export const InitiationScreen = React.memo(
         if (isInitial) {
           return navigation.replace('Main');
         }
-
         return () => {};
       }, [isInitial]),
     );
@@ -59,9 +55,9 @@ export const InitiationScreen = React.memo(
     return (
       <LoaderContainer>
         <View style={styles.progress}>
-          <Text style={styles.starting}>ИДЕТ ЗАГРУЗКА ПРИЛОЖЕНИЯ...</Text>
-          <View style={styles.progressPercent}>
-            {!isInitial && (
+          <Text style={styles.starting}>CARGANDO LA APLICACIÓN...</Text>
+          <Text style={styles.progressPercent}>
+            {isInitial && (
               <Progress.Bar
                 style={{ marginTop: 20 }}
                 animated={true}
@@ -75,7 +71,7 @@ export const InitiationScreen = React.memo(
                 width={width - verticalScale(40)}
               />
             )}
-          </View>
+          </Text>
         </View>
       </LoaderContainer>
     );
