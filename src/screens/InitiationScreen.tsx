@@ -10,7 +10,7 @@ import { useAppSelector } from '../hooks/useAppSelector';
 import { selectInitial } from '../selectors/appSelectors';
 import { styles } from '../styles/LoaderStyle';
 import { fetchInitialApp } from '../thunks/appThunks';
-import { autoUpdateLauncher } from '../thunks/launcherThunks';
+import { autoUpdateLauncher } from '../thunks/launcherTunks';
 import {
   selectIsSuccessDownload,
   selectRejectCount,
