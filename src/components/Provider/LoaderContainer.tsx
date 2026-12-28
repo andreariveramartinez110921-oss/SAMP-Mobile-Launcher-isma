@@ -45,12 +45,11 @@ export const LoaderContainer = React.memo((props: LoaderContainerType) => {
           </View>
           <View style={styles.footer}>
             <Text style={styles.description}>
-              <Text style={styles.accent}>Внимание!</Text> НЕ СВОРАЧИВАЙТЕ И НЕ
-              ЗАКРЫВАЙТЕ{'\n'}
-              ПРИЛОЖЕНИЕ ДО ЕГО ПОЛНОГО ЗАПУСКА{'\n'}
-              Если у Вас возникли проблемы, советуем{'\n'} обратиться в{' '}
+              <Text style={styles.accent}>¡ATENCIÓN!</Text> NO MINIMICÉS NI
+              CERRÉS LA APLICACIÓN HASTA QUE CARGUE POR COMPLETO{'\n'}
+              Si tenés algún problema, te recomendamos{'\n'}contactar al{' '}
               <Text onPress={supportHandler} style={styles.link}>
-                Техническую поддержку
+                soporte técnico
               </Text>
             </Text>
           </View>
@@ -58,7 +57,6 @@ export const LoaderContainer = React.memo((props: LoaderContainerType) => {
       </ImageBackground>
       {isSnow === 1 && (
         <Snow fullScreen snowflakesCount={100} fallSpeed="medium" />
-        // <Snow fullScreen snowflakesCount={100} fallSpeed="medium" />
       )}
     </View>
   );
