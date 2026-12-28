@@ -13,6 +13,7 @@ import {
 } from '../../selectors/loaderSelectors';
 import { styles } from '../../styles/LoaderStyle';
 import { fetchStartDownload } from '../../thunks/loaderThunks';
+
 const width = Dimensions.get('window').width;
 
 export const DownloadScreen = React.memo(() => {
@@ -36,14 +37,14 @@ export const DownloadScreen = React.memo(() => {
   return (
     <LoaderContainer>
       <KeepAwake />
-      <Text style={[styles.title, styles.titleUppercase]}>Загрузка игры</Text>
+      <Text style={[styles.title, styles.titleUppercase]}>Cargando el juego</Text>
       <View>
         <Text style={styles.progressTitle}>
           <Text style={styles.progressName}>{download.fileName}</Text>
           <Text style={styles.progressMemory}>
-            {' '}
-            [{formatSizeUnits(download.currentBytes || 0)} из{' '}
-            {formatSizeUnits(download.needBytes || 0)}]
+            {' ('}
+            {formatSizeUnits(download.currentBytes || 0)} de{' '}
+            {formatSizeUnits(download.needBytes || 0)})
           </Text>
         </Text>
 
@@ -60,7 +61,7 @@ export const DownloadScreen = React.memo(() => {
         />
 
         <Text style={styles.progressSubtitle}>
-          Загрузка файлов игры [{numberOfDownloads} из{' '}
+          Descargando archivos del juego [{numberOfDownloads} de{' '}
           {compare.successCount + compare.rejectCount}]
         </Text>
         <Text style={styles.progressPercent}>{loaders > 0 ? loaders : 0}%</Text>
