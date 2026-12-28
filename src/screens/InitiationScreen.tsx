@@ -14,7 +14,7 @@ import {
 } from '../selectors/loaderSelectors';
 import { styles } from '../styles/LoaderStyle';
 import { fetchInitialApp } from '../thunks/appThunks';
-import { autoUpdateLauncher } from '../thunks/launcherThunks';
+import { autoUpdateLauncher } from '../thunks/launcherTunks';
 
 const width = Dimensions.get('window').width;
 
